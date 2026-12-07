@@ -1,0 +1,65 @@
+[build-system]
+requires = ["hatchling>=1.25.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "fulla"
+version = "0.1.0"
+description = "Plan and apply staging proxy for AI agents and MCP servers: pass reads live, stage writes for review, block red-team bypasses, and apply approved actions once."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+authors = [
+    { name = "Aman Hammad", email = "amanhammadk@gmail.com" },
+]
+keywords = ["mcp", "ai-agents", "security", "plan-apply", "dry-run", "llm", "guardrails"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Security",
+    "Topic :: Software Development :: Quality Assurance",
+]
+dependencies = [
+    "click>=8.1.7",
+    "fastapi>=0.115.0",
+    "pydantic>=2.9.0",
+    "pyyaml>=6.0.2",
+    "rich>=13.9.0",
+    "uvicorn>=0.32.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "httpx>=0.27.0",
+    "pytest>=8.3.0",
+    "ruff>=0.8.0",
+]
+
+[project.scripts]
+fulla = "fulla.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/amanhammadK/fulla"
+Repository = "https://github.com/amanhammadK/fulla"
+Issues = "https://github.com/amanhammadK/fulla/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/fulla"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W"]
+ignore = ["E501"]
+per-file-ignores = { "src/fulla/__init__.py" = ["E402"] }
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
